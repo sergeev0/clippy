@@ -11,7 +11,7 @@ import { MakerRpm } from "@electron-forge/maker-rpm";
 import { VitePlugin } from "@electron-forge/plugin-vite";
 import { FusesPlugin } from "@electron-forge/plugin-fuses";
 import { FuseV1Options, FuseVersion } from "@electron/fuses";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const packageJson = require("./package.json");
@@ -62,7 +62,12 @@ setup();
 
 const config: ForgeConfig = {
   hooks: {
-    prePackage: async () => {
+    prePackage: async (_config, platform, arch) => {
+      if (platform === "darwin") {
+        execFileSync("/bin/bash", [path.join(__dirname, "tools/build-voice.sh"), arch], {
+          stdio: "inherit",
+        });
+      }
       nativeModuleDependenciesToPackage = Array.from(
         await getExternalNestedDependencies(EXTERNAL_DEPENDENCIES),
       );
@@ -102,6 +107,9 @@ const config: ForgeConfig = {
     },
   },
   packagerConfig: {
+    extraResource: process.platform === "darwin"
+      ? [path.join(__dirname, "out", "Clippy Voice.app")]
+      : [],
     asar: {
       unpack: "**/node_modules/*node-llama-cpp*/**",
     },

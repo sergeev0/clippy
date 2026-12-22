@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Clippy Voice</string>
+  <key>CFBundleDisplayName</key><string>Clippy Voice</string>
+  <key>CFBundleExecutable</key><string>ClippyVoice</string>
+  <key>CFBundleIdentifier</key><string>org.clippy-voice.desktop</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.4.3.1</string>
+  <key>CFBundleIconFile</key><string>icon.icns</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Clippy listens when you start dictation. You can stop or cancel at any time.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Turn your voice into text for Codex. Dictation is on-device by default. Allowing online recognition in Options lets Apple process audio.</string>
+</dict>
+</plist>

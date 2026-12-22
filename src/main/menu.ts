@@ -1,4 +1,5 @@
 import {
+  app,
   BrowserWindow,
   dialog,
   Menu,
@@ -6,6 +7,8 @@ import {
   MenuItemConstructorOptions,
   shell,
 } from "electron";
+import { execFile } from "node:child_process";
+import path from "node:path";
 import { getLogger } from "./logger";
 import { FileTransport } from "electron-log";
 import { getStateManager } from "./state";
@@ -120,6 +123,30 @@ export function getMainAppMenu(): Menu {
   return menu;
 }
 
+let inVoiceMode = false;
+
+// Use Launch Services so macOS attributes speech and microphone permissions
+// to the same bundle whether Voice is launched here or directly in Finder.
+function openVoiceMode() {
+  if (inVoiceMode) return;
+  const bundle = path.join(
+    app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), "out"),
+    "Clippy Voice.app",
+  );
+  inVoiceMode = true;
+  app.hide();
+  execFile("/usr/bin/open", ["-W", bundle], (error) => {
+    inVoiceMode = false;
+    app.show();
+    if (error) {
+      dialog.showErrorBox(
+        "Couldn’t open Clippy Voice",
+        "Voice mode requires macOS 14 or newer. If running from source, run npm run build:voice.",
+      );
+    }
+  });
+}
+
 function getFileMenu(): MenuItemConstructorOptions[] {
   const template: MenuItemConstructorOptions[] = [
     {
@@ -131,6 +158,14 @@ function getFileMenu(): MenuItemConstructorOptions[] {
     },
     { role: "close" },
   ];
+
+  if (process.platform === "darwin") {
+    template.unshift({
+      label: "Talk to Clippy with Codex…",
+      accelerator: "Cmd+Shift+T",
+      click: openVoiceMode,
+    });
+  }
 
   if (process.platform === "win32") {
     template.push(

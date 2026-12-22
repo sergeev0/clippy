@@ -5,6 +5,10 @@
   "description": "Clippy",
   "main": ".vite/build/main.js",
   "scripts": {
+    "build:voice": "bash tools/build-voice.sh",
+    "voice": "bash tools/build-voice.sh && open 'out/Clippy Voice.app'",
+    "test:voice": "bash tools/test-voice.sh",
+    "prestart": "node -e \"if (process.platform === 'darwin') require('child_process').execFileSync('/bin/bash', ['tools/build-voice.sh'], {stdio:'inherit'})\"",
     "start": "electron-forge start",
     "package": "electron-forge package",
     "make": "electron-forge make",
